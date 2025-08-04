@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kipkorir Kiptoo - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .name {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 0;
+        }
+        
+        .section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        .job {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .company {
+            font-size: 1.1em;
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .duration {
+            font-size: 0.95em;
+            color: #7f8c8d;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .responsibilities {
+            list-style: none;
+        }
+        
+        .responsibilities li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .responsibilities li::before {
+            content: "▶";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .education {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .degree {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .university {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .reference {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid #3498db;
+            text-align: center;
+        }
+        
+        .ref-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .ref-title {
+            color: #3498db;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .ref-contact {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 768px) {
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">KIPKORIR KIPTOO</h1>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>ipkipkorir@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+254-723693606</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="content">
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">Web Technologies: HTML5, CSS3, Responsive Design, JavaScript</div>
+                    <div class="skill-item">Backend Development: Python, Django, Flask</div>
+                    <div class="skill-item">Database Management: PostgreSQL, MySQL</div>
+                    <div class="skill-item">Content Management: WordPress Development</div>
+                    <div class="skill-item">DevOps & Tools: Docker, Kubernetes, Git/GitHub</div>
+                    <div class="skill-item">Programming Concepts: Object Oriented Programming</div>
+                    <div class="skill-item">System Administration: Shell/Bash Scripting</div>
+                    <div class="skill-item">Networking: LAN/WAN/WiFi Configuration</div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Professional Experience</h2>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Web Developer (Freelancer)</div>
+                            <div class="company">Self-Employed</div>
+                        </div>
+                        <div class="duration">Feb 2022 - Present</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Identify and engage potential customers through strategic visits and networking</li>
+                        <li>Prepare comprehensive written proposals tailored to client requirements</li>
+                        <li>Maintain awareness of modern technology industry trends and best practices</li>
+                        <li>Collaborate closely with clients to develop websites and digital solutions</li>
+                        <li>Deliver custom web development projects from conception to deployment</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Cyber Café Manager</div>
+                            <div class="company">Nexus Cyber Café</div>
+                        </div>
+                        <div class="duration">Feb 2022 - Present</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Oversee general management operations of cyber café facility</li>
+                        <li>Manage payroll and recurring operational expenses (electricity, rent, internet)</li>
+                        <li>Perform technical repairs and maintenance on computers and peripherals</li>
+                        <li>Configure and support network infrastructure (LAN, WAN, WiFi)</li>
+                        <li>Provide exceptional customer support and technical assistance</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Web Developer</div>
+                            <div class="company">Zena Roses Ltd, Eldoret</div>
+                        </div>
+                        <div class="duration">Nov 2017 - Jan 2022</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Created responsive web design specifications for multiple device platforms</li>
+                        <li>Developed websites using HTML5, CSS3, JavaScript, Python, and Flask</li>
+                        <li>Built cross-platform solutions for desktop and mobile devices</li>
+                        <li>Maintained and optimized website performance and availability</li>
+                        <li>Contributed to comprehensive project documentation</li>
+                        <li>Designed and implemented database solutions using PostgreSQL</li>
+                        <li>Communicated technical solutions to both technical and non-technical stakeholders</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Cyber Café Attendant</div>
+                            <div class="company">Nexus Cyber, Eldoret</div>
+                        </div>
+                        <div class="duration">Mar 2015 - Oct 2017</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Assisted customers with various computing and internet tasks</li>
+                        <li>Provided comprehensive services including internet access and printing</li>
+                        <li>Performed computer maintenance and software/hardware installations</li>
+                        <li>Conducted preventive maintenance on computers and peripherals</li>
+                        <li>Configured, monitored, and troubleshot network infrastructure</li>
+                        <li>Maintained detailed records and inventory management</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Web Developer</div>
+                            <div class="company">Kenya Fluorspar Company</div>
+                        </div>
+                        <div class="duration">Sep 2012 - Feb 2015</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Designed and developed websites using WordPress CMS</li>
+                        <li>Performed regular website updates and maintenance tasks</li>
+                        <li>Collected and prepared content for website publication</li>
+                        <li>Ensured optimal website performance and high availability</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Mobile Apps Developer (Intern)</div>
+                            <div class="company">Nokia Kenya</div>
+                        </div>
+                        <div class="duration">May 2012 - July 2012</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Designed, developed, tested, and deployed mobile applications</li>
+                        <li>Collaborated with web developers to create robust application frameworks</li>
+                        <li>Worked with frontend developers to build user-focused interfaces</li>
+                        <li>Created compelling device-specific user experiences</li>
+                        <li>Stayed current with mobile technology industry trends</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Information Technology Tutor</div>
+                            <div class="company">Tec Institute of Management</div>
+                        </div>
+                        <div class="duration">Sep 2011 - Apr 2012</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Planned and delivered engaging instructional activities</li>
+                        <li>Provided diverse learning materials and educational resources</li>
+                        <li>Adapted instructional methods to meet varying student needs</li>
+                        <li>Assessed student progress through assignments and examinations</li>
+                        <li>Maintained accurate records of student development and progress</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education">
+                    <div class="degree">Bachelor of Science in Computer Science</div>
+                    <div class="university">Moi University, Eldoret, Kenya</div>
+                    <div class="duration" style="margin-top: 10px; display: inline-block;">Aug 2007 - Dec 2011</div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Professional References</h2>
+                <div class="references-grid">
+                    <div class="reference">
+                        <div class="ref-name">Charles Ombima</div>
+                        <div class="ref-title">IT Manager, Zena Roses Ltd</div>
+                        <div class="ref-contact">
+                            Tel: 0723867928<br>
+                            Email: charlesombima@gmail.com
+                        </div>
+                    </div>
+                    
+                    <div class="reference">
+                        <div class="ref-name">Job Mageto</div>
+                        <div class="ref-title">IT Specialist, Kenya Fluorspar Company</div>
+                        <div class="ref-contact">
+                            Tel: 0720801676<br>
+                            Email: jmageto@gmail.com
+                        </div>
+                    </div>
+                    
+                    <div class="reference">
+                        <div class="ref-name">Vincent K. Maraba</div>
+                        <div class="ref-title">Software Engineer, Innova Africa Ltd</div>
+                        <div class="ref-contact">
+                            Tel: 0722 22 19 92<br>
+                            Email: vincentmaraba@gmail.com
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
